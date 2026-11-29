@@ -18,9 +18,11 @@
 .transfer-times{display:grid;grid-template-columns:65px 1fr;gap:8px;font-size:16px}.transfer-times dd{margin:0}.transfer-times dt{color:var(--muted)}.transfer-status{display:block;font-size:13px;font-weight:400;color:var(--muted)}#transfers{max-width:650px}#transfers details{margin:8px 0}#transfers>p{margin:12px 0}
 .place-guide{max-width:680px;margin-top:20px}.place-guide>section{padding:18px 0;border-top:1px solid var(--line)}.place-guide h3{font-size:18px;margin-bottom:8px}.place-guide p,.place-guide li{font-size:16px;line-height:1.6}.place-guide ul{padding-left:20px;margin:8px 0}.place-guide li+li{margin-top:6px}.place-guide #place-market-hours{margin-top:12px}.place-photo-action{margin-top:12px}.photo-help{font-size:12px;color:var(--muted)}.place-intro{max-width:680px;font-size:17px;color:var(--muted)}.place-heading{margin-top:12px}.place-hero{max-height:300px}@media(max-width:600px){.place-heading h2{font-size:25px}.place-hero{max-height:210px}.place-guide>section{padding:16px 0}}
 .day-navigation{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 20px}.day-navigation button{gap:7px;background:white;min-height:44px}.day-position{font-size:12px;color:var(--muted);text-align:center;white-space:nowrap}@media(max-width:380px){.day-navigation{gap:5px}.day-navigation button{font-size:13px;padding:8px}.day-position{font-size:11px}}@media print{.day-navigation{display:none}}
+
+.trip-search{margin:0 0 22px;border-bottom:1px solid var(--line);padding:0 0 16px}.trip-search summary{font-size:16px;font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}.search-input-row{display:flex;gap:8px;margin:8px 0}.search-input-row input{min-width:0;flex:1;margin:0;font-size:16px}.search-input-row button{min-height:44px}.search-status{font-size:13px;color:var(--muted);margin:8px 0}.search-results{list-style:none;padding:0;margin:0;max-height:50vh;overflow-y:auto}.search-results li+li{border-top:1px solid var(--line)}.search-results button{width:100%;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:0;border-radius:0;background:transparent;padding:12px 4px;gap:4px;min-height:52px}.search-results button:hover{background:var(--soft,#eef3ef)}.search-results small{font-size:13px;color:var(--muted)}.search-results strong{font-size:16px}.search-results button:focus-visible{outline:2px solid var(--green,#245b4c);outline-offset:-2px}@media print{.trip-search{display:none}}
 </style>
 <header><div class="eyebrow">Nuestro viaje · Invierno 2026 / 27</div><h1>Navidad en familia.</h1><p class="sub">Hamburgo, Bremen, Gante y Brujas · 18 diciembre — 3 enero</p></header><nav class="section-nav" aria-label="Secciones de la guía"><div><button data-section="calendar" aria-pressed="true">Calendario</button><button data-section="plan" aria-pressed="false">Itinerario</button><button data-section="food" aria-pressed="false">Comidas</button><button data-section="lugares" aria-pressed="false">Lugares</button><button data-section="preparar" aria-pressed="false">Info útil</button></div></nav>
-<div class="back-bar"><button id="go-back" disabled aria-label="Volver a la pantalla anterior">← Volver</button><span id="screen-label">Calendario</span><button data-section="settings" aria-pressed="false" aria-label="Ajustes de direcciones">⚙ Ajustes</button></div><main>
+<div class="back-bar"><button id="go-back" disabled aria-label="Volver a la pantalla anterior">← Volver</button><span id="screen-label">Calendario</span><button data-section="settings" aria-pressed="false" aria-label="Ajustes de direcciones">⚙ Ajustes</button></div><main><details class="trip-search" id="trip-search"><summary>⌕ Buscar en el viaje</summary><label for="trip-search-input" class="small">Actividad, restaurante o lugar</label><div class="search-input-row"><input id="trip-search-input" type="search" placeholder="Por ejemplo: Napoli" autocomplete="off" aria-controls="trip-search-results"><button id="trip-search-clear" type="button" aria-label="Borrar búsqueda">Borrar</button></div><p id="trip-search-status" class="search-status" role="status" aria-live="polite">Escribe un nombre para encontrar su día y hora.</p><ul id="trip-search-results" class="search-results" aria-label="Actividades encontradas"></ul></details>
 
 <section id="calendar"><p class="eyebrow">El viaje de un vistazo</p><h2>Diecisiete días juntos.</h2><p class="small">Elige una fecha para ver el plan.</p><div class="calendar-legend" aria-label="Ciudades"><span><i class="city-dot hamburg" aria-hidden="true"></i>Hamburgo</span><span><i class="city-dot ghent" aria-hidden="true"></i>Gante</span><span><i class="city-dot bruges" aria-hidden="true"></i>Brujas</span><span><i class="city-dot travel" aria-hidden="true"></i>Traslado</span></div><div id="months"></div><div id="calendar-summary" class="calendar-summary" hidden><div aria-live="polite" aria-atomic="true"><p id="calendar-summary-date" class="eyebrow"></p><h3 id="calendar-summary-title"></h3><p id="calendar-summary-city" class="small muted"></p></div><button id="calendar-open" class="primary">Ver itinerario →</button></div></section><section id="plan" hidden><div class="toolbar week-picker" aria-label="Elegir fecha del itinerario"><div class="week-heading"><span id="week-range" aria-live="polite"></span><span class="week-hint">Elige un día</span></div><div class="week-navigation"><button id="week-prev" class="week-arrow" aria-label="Mostrar siete días anteriores">‹</button><div id="week-days" class="week-days" role="group" aria-label="Fechas del viaje"></div><button id="week-next" class="week-arrow" aria-label="Mostrar siete días siguientes">›</button></div><button id="all" hidden>Ver todos</button></div>
 <div class="links" style="margin-bottom:16px"><button data-section="markets">Horarios de mercados</button><button data-section="transfers">Traslados</button></div><nav class="day-navigation" aria-label="Cambiar de día"><button id="day-prev" aria-label="Ver día anterior"><span aria-hidden="true">←</span> Día anterior</button><span id="day-position" class="day-position" aria-live="polite" aria-atomic="true"></span><button id="day-next" aria-label="Ver día siguiente">Día siguiente <span aria-hidden="true">→</span></button></nav><div id="days"></div><nav class="day-navigation" aria-label="Cambiar de día"><button id="day-prev-bottom" aria-label="Ver día anterior"><span aria-hidden="true">←</span> Día anterior</button><span id="day-position-bottom" class="day-position" aria-live="polite" aria-atomic="true"></span><button id="day-next-bottom" aria-label="Ver día siguiente">Día siguiente <span aria-hidden="true">→</span></button></nav></section>
@@ -136,6 +138,36 @@ document.querySelectorAll('[data-destination]').forEach(a=>a.onclick=e=>{if(a.da
 document.getElementById('address-dismiss').onclick=()=>document.getElementById('address-required').close();
 document.getElementById('address-configure').onclick=()=>{document.getElementById('address-required').close();switchSection('settings');document.getElementById('address-'+missingAddress).focus()};
 refreshAddressLinks();
+
+
+// Search only scheduled events; restaurant and place names also match their linked activities.
+function normalizeSearch(value){return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es').replace(/[^a-z0-9]+/g,' ').trim()}
+function searchTrip(query){
+ const terms=normalizeSearch(query).split(/\s+/).filter(Boolean);if(!terms.length)return [];
+ return DATA.days.flatMap((day,dayIndex)=>day.events.flatMap((event,eventIndex)=>{
+  const place=event[3]?DATA.places[event[3]]:null;
+  const names=(event[4]||[]).map(id=>DATA.foods[id][0]);
+  const haystack=normalizeSearch([event[1],day.city,place?place[0]:'',...names].join(' '));
+  return terms.every(term=>haystack.includes(term))?[{dayIndex,eventIndex,date:day.date,city:day.city,time:event[0],title:event[1]}]:[];
+ }));
+}
+function renderSearch(){
+ const results=searchTrip(document.getElementById('trip-search-input').value);
+ const hasQuery=!!normalizeSearch(document.getElementById('trip-search-input').value);
+ document.getElementById('trip-search-status').textContent=!hasQuery?'Escribe un nombre para encontrar su día y hora.':results.length?results.length+' actividad'+(results.length===1?' encontrada':'es encontradas'):'No hay actividades planeadas con ese nombre. Prueba otro nombre.';
+ document.getElementById('trip-search-results').innerHTML=results.map(result=>{
+  const date=new Date(result.date+'T12:00:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'long'});
+  return `<li><button type="button" data-search-day="${result.dayIndex}" data-search-event="${result.eventIndex}"><small>${esc(date)} · ${esc(result.time)} · ${esc(result.city)}</small><strong>${esc(result.title)}</strong><small>Ver este día →</small></button></li>`;
+ }).join('');
+}
+document.getElementById('trip-search-input').oninput=renderSearch;
+document.getElementById('trip-search-clear').onclick=()=>{document.getElementById('trip-search-input').value='';renderSearch();document.getElementById('trip-search-input').focus()};
+document.getElementById('trip-search-results').onclick=e=>{
+ const button=e.target.closest('button[data-search-day]');if(!button)return;
+ all=false;show(Number(button.dataset.searchDay));document.getElementById('trip-search').open=false;
+ const activity=document.querySelectorAll('#dia-'+DATA.days[Number(button.dataset.searchDay)].date+' .event')[Number(button.dataset.searchEvent)];
+ if(activity){activity.setAttribute('tabindex','-1');activity.focus({preventScroll:true});activity.scrollIntoView({behavior:'auto',block:'center'})}
+};
 
 switchSection(idx>=0?'plan':'calendar',false,false);
 </script></html>

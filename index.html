@@ -76,7 +76,7 @@ function moveWeek(direction){weekStart=Math.max(0,Math.min(DATA.days.length-7,we
 document.getElementById('week-prev').onclick=()=>moveWeek(-1);
 document.getElementById('week-next').onclick=()=>moveWeek(1);
 
-function show(i,scroll=true){if(scroll)rememberView();current=Math.max(0,Math.min(DATA.days.length-1,i));if(current<weekStart||current>weekStart+6)weekStart=Math.min(Math.floor(current/7)*7,Math.max(0,DATA.days.length-7));renderWeek();document.querySelectorAll("[data-day]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.day===current)));document.querySelectorAll('.day').forEach((c,j)=>{c.hidden=j!==current;c.classList.toggle('hidden',j!==current)});if(scroll)switchSection('plan',false,false);if(scroll)document.getElementById('plan').scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#dia-'+DATA.days[current].date)}
+function show(i,scroll=true,updateHash=true){if(scroll)rememberView();current=Math.max(0,Math.min(DATA.days.length-1,i));if(current<weekStart||current>weekStart+6)weekStart=Math.min(Math.floor(current/7)*7,Math.max(0,DATA.days.length-7));renderWeek();document.querySelectorAll("[data-day]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.day===current)));document.querySelectorAll('.day').forEach((c,j)=>{c.hidden=j!==current;c.classList.toggle('hidden',j!==current)});if(scroll)switchSection('plan',false,false);if(scroll)document.getElementById('plan').scrollIntoView({behavior:'smooth',block:'start'});if(updateHash)history.replaceState(null,'','#dia-'+DATA.days[current].date)}
 document.getElementById('all').onclick=()=>{all=!all;document.getElementById('all').textContent=all?'Un día a la vez':'Ver todos';show(current)};document.getElementById('font').onclick=e=>{let on=document.body.classList.toggle('big');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Letra normal':'Letra +'};
 document.getElementById('gallery').innerHTML=Object.entries(DATA.places).map(([key,p])=>`<article class="place-card">${PLACE_PHOTOS[key]?`<a href="#lugar-${key}" data-place="${key}"><img src="${esc(PLACE_PHOTOS[key].img)}" alt="${esc(p[0])}" loading="lazy" onerror="this.hidden=true"></a>`:''}<div><h3>${esc(p[0])}</h3><div class="links"><a class="btn" href="#lugar-${key}" data-place="${key}">Ver más</a>${A(placeMap(p[1]),'Ver fotos en Google Maps ↗')}</div></div></article>`).join('');
 
@@ -105,7 +105,14 @@ document.getElementById('food-cards').innerHTML=['Hamburgo','Bremen','Gante','Br
 function filterFood(city){selectedCity=city;document.querySelectorAll('[data-food-city]').forEach(el=>el.hidden=el.dataset.foodCity!==city);document.querySelectorAll('[data-city]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.city===city)));document.getElementById('food-hint').textContent=city==='Navidad'?'Cena informal. Presupuesto objetivo: 60 € por persona con bebidas. Propuesta sin reserva.':'Elige un lugar para ver qué comer y cómo llegar.'}
 document.querySelectorAll('[data-city]').forEach(b=>b.onclick=()=>filterFood(b.dataset.city));
 document.querySelectorAll('[data-food]').forEach(a=>a.onclick=e=>{e.preventDefault();switchSection('food',false);const id=a.dataset.food;if(id){filterFood(foodCity(id));const target=document.getElementById('comida-'+id);target.open=true;target.scrollIntoView({behavior:'instant',block:'start'})}else document.querySelector('main').scrollIntoView({behavior:'instant',block:'start'})});
-let idx=DATA.days.findIndex(d=>'#dia-'+d.date===location.hash);show(idx<0?0:idx,false);
+function initialDay(hash, now){
+ const linked=DATA.days.findIndex(d=>'#dia-'+d.date===hash);
+ if(linked>=0)return linked;
+ const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+ return DATA.days.findIndex(d=>d.date===date);
+}
+const idx=initialDay(location.hash,new Date());
+show(idx<0?0:idx,false,false);
 
 const panelIds=['calendar','plan','food','lugares','preparar','settings','markets','transfers','place-detail'];
 function switchSection(id,scroll=true,remember=true){if(remember&&activePanel!==id)rememberView();activePanel=id;updateBack();panelIds.forEach(k=>{const panel=document.getElementById(k);panel.hidden=k!==id;panel.classList.toggle('panel-hidden',k!==id)});document.getElementById('source-info').hidden=id!=='preparar';document.getElementById('source-info').classList.toggle('panel-hidden',id!=='preparar');document.querySelectorAll('[data-section]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.section===(id==='place-detail'?'lugares':['markets','transfers'].includes(id)?'plan':id))));if(scroll)document.querySelector('main').scrollIntoView({behavior:'instant',block:'start'})}
